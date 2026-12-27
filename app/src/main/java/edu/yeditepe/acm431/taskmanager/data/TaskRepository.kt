@@ -29,7 +29,7 @@ class TaskRepository {
     fun observeTasks(): Flow<List<Task>> {
         // TODO Q4-1: Return the task stream as a read-only Flow.
         // Hint: use _tasks.asStateFlow().
-        return flowOf(initialTasks)
+        return _tasks.asStateFlow()
     }
 
     /**
@@ -39,6 +39,9 @@ class TaskRepository {
         // TODO Q3-1: Create a Task with a unique id and append it to _tasks.value.
         // Suggested description: "No description provided."
         // Do not replace the entire existing list.
+        val uniqueId = (_tasks.value.maxOfOrNull { it.id } ?: 0) + 1
+        val task = Task(id = 1,title = title, description = "No description provided.")
+
     }
 
     /**
@@ -47,5 +50,6 @@ class TaskRepository {
     suspend fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-2: Update only the task whose id matches taskId.
         // Keep all other task properties and list entries unchanged.
+
     }
 }
